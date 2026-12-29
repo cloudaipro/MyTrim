@@ -1,0 +1,102 @@
+html[data-mytrim-hide="netflix"] :is([data-uia="billboard"], .billboard-row, .billboard-motion) {
+  display: none !important;
+}
+
+.mytrim-ordered { order: var(--mytrim-order) !important; }
+.mytrim-flex { display: flex !important; }
+.mytrim-flex > .slider-item { flex-shrink: 0; }
+.mytrim-relative { position: relative !important; }
+.mytrim-dim:not(:hover):not(:focus-within) { opacity: .25 !important; }
+.mytrim-rated .rating-container { display: none !important; }
+
+.mytrim-scores {
+  position: absolute !important;
+  z-index: 5;
+  top: 5px;
+  right: 6px;
+  display: flex;
+  gap: 3px;
+  pointer-events: none;
+  font: 700 11px/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.2px;
+  text-shadow: none;
+  direction: ltr;
+}
+
+.mytrim-scores > :is(.mytrim-imdb, .mytrim-tomato) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 22px;
+  min-width: 24px;
+  padding: 0 5px;
+  color: #211900 !important;
+  background: #ffcf47;
+  text-decoration: none !important;
+  border-radius: 9px;
+  box-shadow: 0 1px 4px #0006;
+  pointer-events: auto;
+  font: inherit !important;
+}
+
+.mytrim-scores > .mytrim-tomato {
+  background: #fff4f2;
+  color: #b2222d !important;
+}
+
+.mytrim-scores > a:is(:hover, :focus-visible) { outline: 2px solid white; }
+
+.mytrim-replaced { position: relative !important; }
+.mytrim-replaced > :not(.mytrim-extra) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.mytrim-extra {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  color: white;
+}
+
+.mytrim-extra > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.mytrim-extra:is(:hover, :focus-visible) > img { outline: 2px solid #fff; }
+.mytrim-progress {
+  position: absolute;
+  width: 60%;
+  height: 3px;
+  bottom: -7px;
+  left: 20%;
+  background: linear-gradient(to right, #e50914 var(--watched), #ddd var(--watched));
+}
+[data-mytrim-progress]::after {
+  content: attr(data-mytrim-progress);
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 12px;
+  color: #acb2bb;
+  font: 500 12px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.mytrim-speed {
+  position: fixed;
+  z-index: 2147483647;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .5em 1em;
+  background: #10151de8;
+  color: white;
+  border-radius: 12px;
+  font: 600 24px/1.5 system-ui, sans-serif;
+  pointer-events: none;
+}

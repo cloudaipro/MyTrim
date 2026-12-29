@@ -1,0 +1,20 @@
+html[data-mytrim-hide="prime"] :is([data-testid="top-hero"], [data-testid="hero-carousel"], [data-automation-id="hero-carousel"]),
+html[data-mytrim-hide="disney"] :is([data-testid="hero-gallery"], [data-testid="hero-carousel"], [data-testid="hero-set"], [data-testid="spotlight-set"]),
+html[data-mytrim-hide="max"] :is([data-testid="hero"], [data-testid="hero-carousel"], [data-testid="hero-rail"], [data-testid="hero-module"]) {
+  display: none !important;
+}
+
+/* Older carousels float slides, so CSS order needs a flex track. */
+.slick-track:has(> .slick-slide.mytrim-ordered) {
+  display: flex !important;
+}
+
+.slick-track > .slick-slide.mytrim-ordered {
+  flex-shrink: 0;
+}
+
+/* Keep the leading gutter and collection heading ahead of ranked cards. */
+[data-testid="slider-container"] > ul:has(> .mytrim-ordered)::before,
+[data-testid="card-container-list"]:has(> .mytrim-ordered) > li:has(> [data-testid="information-card"]) {
+  order: -1000000;
+}

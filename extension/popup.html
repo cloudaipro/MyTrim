@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>MyTrim</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icon48.png" width="30" height="30" alt="">
+    <h1>MyTrim</h1>
+    <label class="select service">
+      <select id="service" aria-label="選擇串流平台" disabled>
+        <option value="netflix">Netflix</option>
+        <option value="prime">Prime Video</option>
+        <option value="disney">Disney+</option>
+        <option value="max">Max</option>
+      </select>
+    </label>
+  </header>
+  <fieldset disabled>
+    <label class="sorting">
+      <span class="bars" aria-hidden="true"></span>
+      <span>
+        各分類高分優先
+        <small>將 IMDb 換算為百分制，取兩者較高分</small>
+      </span>
+      <input type="checkbox" name="sort" role="switch" checked>
+    </label>
+    <section>
+      <h2>顯示評分</h2>
+      <div class="sources">
+        <label class="imdb">
+          IMDb
+          <input type="checkbox" name="imdb" role="switch" checked>
+        </label>
+        <label class="tomato">
+          Rotten Tomatoes
+          <input type="checkbox" name="tomato" role="switch" checked>
+        </label>
+      </div>
+    </section>
+    <section>
+      <h2>淡化低於門檻的作品 <button id="reset" type="button">重設門檻</button></h2>
+      <div class="threshold imdb">
+        <label for="minImdb">IMDb</label>
+        <input type="range" id="minImdb" name="minImdb" min="0" max="10" step="0.1" value="0">
+        <output for="minImdb"></output>
+      </div>
+      <div class="threshold tomato">
+        <label for="minTomato">爛番茄</label>
+        <input type="range" id="minTomato" name="minTomato" min="0" max="100" value="0">
+        <output for="minTomato"></output>
+      </div>
+    </section>
+    <section class="extras">
+      <label>
+        播放速度快捷鍵
+        <kbd>[</kbd> 減速 <kbd>]</kbd> 加速
+        <input type="checkbox" name="speedKeys" role="switch" checked>
+      </label>
+      <label>
+        隱藏首頁推薦橫幅
+        <input type="checkbox" name="hideBillboard" role="switch">
+      </label>
+    </section>
+    <label class="select genres">
+      <select id="genre" aria-label="在新分頁開啟 Netflix 隱藏分類">
+        <option value="">探索 Netflix 隱藏分類</option>
+        <optgroup label="精選主題">
+          <option value="81466194">90 分鐘內的電影</option>
+          <option value="81647318">浪漫動作片</option>
+          <option value="81552046">巫術與黑魔法</option>
+          <option value="81240711">英式療癒實境秀</option>
+        </optgroup>
+        <optgroup label="亞洲影視">
+          <option value="434295">台灣電影與影集</option>
+          <option value="67879">韓劇</option>
+          <option value="5685">韓國電影</option>
+          <option value="64256">日劇</option>
+          <option value="100385">日本電影與影集</option>
+          <option value="7424">日本動漫</option>
+        </optgroup>
+        <optgroup label="依類型瀏覽">
+          <option value="1365">動作冒險</option>
+          <option value="6548">喜劇</option>
+          <option value="8711">恐怖</option>
+          <option value="8883">浪漫愛情</option>
+          <option value="1492">科幻電影</option>
+          <option value="8933">驚悚</option>
+          <option value="6839">紀錄片</option>
+          <option value="783">兒童與家庭</option>
+        </optgroup>
+      </select>
+    </label>
+  </fieldset>
+  <p id="error" role="alert"></p>
+</body>
+</html>

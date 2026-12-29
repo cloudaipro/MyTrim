@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  --mint: #66e4c4;
+  --muted: #a4afc0;
+  --border: #293141;
+  --panel: #192131;
+  font: 14px/1.5 system-ui, sans-serif;
+  background: #101623;
+  color: #eef2f9;
+}
+
+body {
+  width: 324px;
+  margin: 0;
+  padding: 18px;
+}
+
+header, h2, label, .threshold {
+  display: flex;
+  align-items: center;
+}
+
+h1 {
+  font-size: 21px;
+  letter-spacing: -.7px;
+  margin: 0 auto 0 9px;
+}
+
+h2 {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 17px 0 0;
+}
+
+section {
+  margin-top: 17px;
+}
+
+label, input, button, select {
+  cursor: pointer;
+}
+
+button, select {
+  font: inherit;
+  color: inherit;
+}
+
+input, select {
+  appearance: none;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.select {
+  position: relative;
+}
+
+.select::after {
+  position: absolute;
+  content: "";
+  right: 15px;
+  width: 6px;
+  height: 6px;
+  color: var(--muted);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+
+select, .sources label {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+select {
+  width: 100%;
+  padding: 7px 34px 7px 12px;
+}
+
+.service select {
+  field-sizing: content;
+}
+
+select:hover, .sources label:hover {
+  border-color: #55657c;
+}
+
+.sorting {
+  background: #152f35;
+  border: 1px solid #275051;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: 700;
+}
+
+.bars {
+  display: inline-block;
+  margin-right: 10px;
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(var(--mint), var(--mint)) left top / 100% 2px,
+              linear-gradient(var(--mint), var(--mint)) left center / 70% 2px,
+              linear-gradient(var(--mint), var(--mint)) left bottom / 40% 2px;
+  background-repeat: no-repeat;
+}
+
+small {
+  display: block;
+  margin-top: 3px;
+  color: #a7c9c6;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+input[type=checkbox] {
+  width: 34px;
+  height: 20px;
+  margin-left: auto;
+  padding: 3px;
+  border-radius: 10px;
+  background: #48536a;
+  flex-shrink: 0;
+}
+
+input[type=checkbox]::before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  background: white;
+}
+
+input:checked {
+  background: var(--accent, var(--mint));
+}
+
+input:checked::before {
+  background: #101623;
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type=checkbox]::before { transition: transform .15s; }
+}
+
+.sources {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8px;
+}
+
+.sources label {
+  padding: 10px;
+}
+
+.imdb { --accent: #ffd268; }
+.tomato { --accent: #ff897e; }
+
+button {
+  margin-left: auto;
+  padding: 2px 0 2px 8px;
+  background: transparent;
+  border: 0;
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+button:hover {
+  text-decoration: underline;
+}
+
+.threshold {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  height: 30px;
+}
+
+.threshold label {
+  width: 52px;
+}
+
+input[type=range] {
+  height: 24px;
+  flex-grow: 1;
+  background: linear-gradient(to right, var(--accent) var(--progress), #374358 var(--progress))
+              center / 100% 4px no-repeat;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+output {
+  width: 50px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.extras {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 13px;
+}
+
+.extras label {
+  height: 36px;
+}
+
+kbd {
+  padding: 0 4px;
+  margin: 0 4px 0 10px;
+  border: 1px solid #3a475c;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.genres {
+  margin-top: 13px;
+}
+
+.genres select {
+  padding-block: 10px;
+}
+
+#error {
+  color: #ff897e;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+[hidden], #error:empty {
+  display: none;
+}
