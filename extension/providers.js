@@ -61,7 +61,7 @@ async function wikidata(ids, property) {
   } GROUP BY ?id ?imdb ?rt ?title`;
   const response = await request(
     `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`,
-    2000, { 'Api-User-Agent': 'MyTrim/1.0 (Chrome extension)' },
+    2000, { 'Api-User-Agent': 'MyTrim/1.0 (https://github.com/cloudaipro/MyTrim)' },
   );
   const data = await response.json();
   const matches = new Map();

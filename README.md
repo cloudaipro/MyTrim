@@ -1,6 +1,27 @@
 # MyTrim
 
-MyTrim is a Chrome extension that shows IMDb and Rotten Tomatoes ratings on streaming thumbnails and sorts each category independently. On Netflix, it loads more titles from visible rows in batches, so a highly rated title from a later page can move to the front.
+MyTrim is a browser extension for Chrome and Safari that shows IMDb and Rotten Tomatoes ratings on streaming thumbnails and sorts each category independently. On Netflix, it loads more titles from visible rows in batches, so a highly rated title from a later page can move to the front.
+
+## 在 Mac 上試用 Safari 版
+
+建議使用 Safari 18 或更新版本。若已有 `MyTrim-Safari-1.0.0.zip`，請從第 2 步開始。Safari 版與 Chrome 版共用排序和查分程式，使用各自的瀏覽器設定與快取。
+
+1. [下載原始碼](https://github.com/cloudaipro/MyTrim/archive/refs/heads/main.zip) 並解壓縮。在「終端機」切換到 `MyTrim-main` 資料夾，執行 `python3 safari/build.py`。Safari 專用 ZIP 會存放在 `safari/build/`。
+2. 在 Mac 的 Safari 打開「設定」→「進階」，啟用「顯示網頁開發者功能」。切換至「開發者」分頁，按 **Add Temporary Extension…**，依提示驗證身分，選取 **`MyTrim-Safari-1.0.0.zip`**。
+3. 在 Safari 的「延伸功能」設定中啟用 MyTrim，允許存取要使用的串流網站。開啟該網站，點選工具列上的 MyTrim。若出現「允許 MyTrim 連線查詢評分」，請點選並允許查分網站的權限，再重新整理頁面。
+4. 捲動至 Netflix 影片分類列，等待評分載入。切換「各分類高分優先」即可確認排序和還原功能。
+
+Safari 結束執行或經過 24 小時後會移除暫時安裝的延伸功能。若看不到暫時安裝按鈕，可使用下方的 Xcode 方式。[Apple 安裝說明](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)
+
+### Safari build and Xcode
+
+Run `python3 safari/build.py` from the repository root to create the Safari ZIP. On a Mac with Xcode and Apple's Safari web extension packager, run the following command to generate a Swift project for macOS and iOS.
+
+```sh
+python3 safari/build.py --xcode --bundle-id com.example.MyTrim
+```
+
+Replace `com.example.MyTrim` with your own unique bundle identifier. Open the generated project in `safari/build/`, choose your signing team for the app and extension targets, then run the app on your target device. Enable MyTrim in Safari and grant access to the streaming site and rating providers. The extension works on web pages opened in Safari. [Apple packaging guide](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari)
 
 ## 手動安裝到 Chrome
 
@@ -18,7 +39,7 @@ MyTrim is a Chrome extension that shows IMDb and Rotten Tomatoes ratings on stre
 
 **手動更新**時，將新版 `extension` 的內容替換到原本的位置，在 `chrome://extensions/` 點選 MyTrim 卡片上的「重新載入」圖示，再重新整理串流網站。Chrome 會直接讀取這個資料夾，安裝後請保留原路徑。
 
-## Install
+## Install in Chrome
 
 1. Download the [source ZIP](https://github.com/cloudaipro/MyTrim/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. Open `chrome://extensions` in Chrome 119 or later and enable **Developer mode**.
@@ -52,7 +73,7 @@ The settings panel uses Traditional Chinese. Select a streaming service to adjus
 
 Netflix supports full-row ranking on compatible carousels. Prime Video, Disney+ and Max support ranking among cards currently loaded on the page. Changes to streaming sites can affect card detection, previews and pagination.
 
-MyTrim can reuse ratings already displayed by Trim. For independent lookups it sends title names or identifiers to Wikidata, IMDb suggestions, Agregarr and Rotten Tomatoes as needed. No API key is required. Settings and ratings are stored locally in Chrome. Successful lookups are cached for 24 hours. Missing matches and service timeouts can leave some badges blank.
+MyTrim can reuse ratings already displayed by Trim. For independent lookups it sends title names or identifiers to Wikidata, IMDb suggestions, Agregarr and Rotten Tomatoes as needed. No API key is required. Settings and ratings are stored locally in your browser. Successful lookups are cached for 24 hours. Missing matches and service timeouts can leave some badges blank.
 
 ## Tests
 

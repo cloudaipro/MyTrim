@@ -1,4 +1,5 @@
 (() => {
+  const webExt = globalThis.browser ?? globalThis.chrome;
   const host = location.hostname;
   const service = host.endsWith('netflix.com') ? 'netflix'
     : host.endsWith('disneyplus.com') ? 'disney'
@@ -10,6 +11,7 @@
   let settings = defaults;
   const scores = new Map();
   const pending = new Set();
+  let needsAccess = false;
   const rows = new Map();
   const visible = new Set();
   let timer;
@@ -60,7 +62,11 @@
     pending.add(id);
     try {
       const { netflixId, title, year, type } = item;
-      const result = await chrome.runtime.sendMessage({ kind: 'rating', netflixId, title, year, type });
+      const result = await webExt.runtime.sendMessage({ kind: 'rating', netflixId, title, year, type });
+      if (result?.needsAccess) {
+        needsAccess = true;
+        return;
+      }
       if (!scores.has(id)) scores.set(id, result || {});
     } catch {
       scores.set(id, {});
@@ -162,7 +168,8 @@
       const count = items.filter(rating).length;
       if (list && settings.sort && count < list.total) {
         const label = rows.get(root).stalls >= 3 ? '已載入 ' : '評分中 ';
-        heading.dataset.mytrimProgress = label + count + ' / ' + list.total;
+        heading.dataset.mytrimProgress = needsAccess
+          ? '請開啟 MyTrim 允許查詢評分' : label + count + ' / ' + list.total;
       } else {
         delete heading.dataset.mytrimProgress;
       }
@@ -218,7 +225,7 @@
   });
 
   function update() {
-    if (document.hidden || !chrome.runtime.id) return;
+    if (document.hidden || !webExt.runtime.id) return;
     const groups = service === 'netflix' ? netflixRows() : streamingRows(service);
     const current = new Set(groups.map(group => group.root));
     for (const root of rows.keys()) {
@@ -243,7 +250,7 @@
         if (existing) scores.set(key(card), existing);
       }
       renderRow(row, list);
-      if (Date.now() < state.ready) continue;
+      if (needsAccess || Date.now() < state.ready) continue;
       if (!settings.sort && !settings.imdb && !settings.tomato &&
           !settings.minImdb && !settings.minTomato) continue;
       const candidates = settings.sort && list ? list.items : row.cards;
@@ -296,8 +303,8 @@
     attributeFilter: ['href', 'aria-label', 'data-virtual-slot'],
   });
   document.addEventListener('visibilitychange', schedule);
-  chrome.storage.onChanged.addListener((changes, area) => {
+  webExt.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes[service]) applySettings(changes[service].newValue);
   });
-  chrome.storage.local.get(service).then(saved => applySettings(saved[service]));
+  webExt.storage.local.get(service).then(saved => applySettings(saved[service]));
 })();

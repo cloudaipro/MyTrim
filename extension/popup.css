@@ -10,7 +10,9 @@
 }
 
 body {
-  width: 324px;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100vw;
   margin: 0;
   padding: 18px;
 }
@@ -32,6 +34,7 @@ h2 {
 }
 
 fieldset {
+  min-width: 0;
   padding: 0;
   border: 0;
   margin: 17px 0 0;
@@ -51,6 +54,7 @@ button, select {
 }
 
 input, select {
+  -webkit-appearance: none;
   appearance: none;
   margin: 0;
 }
@@ -91,6 +95,7 @@ select {
 }
 
 .service select {
+  min-width: 110px;
   field-sizing: content;
 }
 
@@ -196,6 +201,7 @@ button:hover {
 }
 
 input[type=range] {
+  min-width: 0;
   height: 24px;
   flex-grow: 1;
   background: linear-gradient(to right, var(--accent) var(--progress), #374358 var(--progress))
@@ -248,6 +254,16 @@ kbd {
   color: #ff897e;
   font-size: 12px;
   margin-bottom: 0;
+}
+
+#grant {
+  width: 100%;
+  border-radius: 9px;
+  margin-top: 14px;
+  background: var(--mint);
+  color: #101623;
+  padding: 10px;
+  font-weight: 700;
 }
 
 [hidden], #error:empty {

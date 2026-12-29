@@ -1,3 +1,4 @@
+const webExt = globalThis.browser ?? globalThis.chrome;
 const service = document.querySelector('#service');
 const controls = document.querySelector('fieldset');
 const inputs = controls.querySelectorAll('input');
@@ -43,7 +44,7 @@ async function save() {
   }
   settings[key] = values;
   try {
-    await chrome.storage.local.set({ [key]: values });
+    await webExt.storage.local.set({ [key]: values });
     error.textContent = '';
   } catch {
     error.textContent = '儲存失敗，請重新開啟 MyTrim 再試一次。';
@@ -66,21 +67,45 @@ document.querySelector('#reset').addEventListener('click', () => {
 });
 genre.addEventListener('change', () => {
   if (!genre.value) return;
-  chrome.tabs.create({ url: `https://www.netflix.com/browse/genre/${genre.value}` });
+  webExt.tabs.create({ url: `https://www.netflix.com/browse/genre/${genre.value}` });
   genre.value = '';
 });
 
 async function init() {
   const services = Array.from(service.options, option => option.value);
   const [saved, tabs] = await Promise.all([
-    chrome.storage.local.get(services),
-    chrome.tabs.query({ active: true, currentWindow: true }),
+    webExt.storage.local.get(services),
+    webExt.tabs.query({ active: true, currentWindow: true }).catch(() => []),
   ]);
   Object.assign(settings, saved);
   service.value = detectService(tabs[0]?.url);
   renderService();
   controls.disabled = service.disabled = false;
 }
+
+// Safari grants access to streaming pages and rating providers separately.
+async function configureSafariAccess() {
+  if (!webExt.runtime.getURL('/').startsWith('safari-web-extension:')) return;
+  const button = document.querySelector('#grant');
+  const access = { origins: webExt.runtime.getManifest().host_permissions };
+  button.addEventListener('click', async () => {
+    try {
+      if (await webExt.permissions.request(access)) {
+        button.hidden = true;
+        error.textContent = '已取得權限，請重新整理串流網站。';
+        return;
+      }
+    } catch {
+      // Safari can also manage access directly from Extensions settings.
+    }
+    error.textContent = '請到 Safari 的延伸功能設定中允許存取評分網站。';
+  });
+  button.hidden = await webExt.permissions.contains(access);
+}
+
+configureSafariAccess().catch(() => {
+  document.querySelector('#grant').hidden = false;
+});
 
 init().catch(() => {
   error.textContent = '無法載入設定，請重新開啟 MyTrim。';
